@@ -5,11 +5,13 @@
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-1.0.0-brightgreen.svg)](package.json)
 
-CLI para conversão de arquivos entre diferentes formatos - Imagens, Vídeos, Áudios, Documentos, Archives, EBooks e Fontes. Tudo local, sem upload, sem limites.
+A CLI for converting files between formats — images, video, audio, documents, archives, e-books, and fonts. Everything runs locally: no uploads, no limits.
+
+> **Note on language:** the CLI's option names and its runtime output are in Portuguese. They are reproduced verbatim throughout this document because they are the actual flags and messages the tool uses.
 
 ---
 
-## Demonstração
+## Demo
 
 ```
 $ convert video.mp4 video.webm
@@ -28,126 +30,126 @@ $ convert video.mp4 video.webm
 
 ---
 
-## Instalação
+## Installation
 
-### Requisitos
+### Requirements
 
-- **Node.js** 18 ou superior
-- **FFmpeg** (para conversão de vídeo e áudio)
-- **LibreOffice** (para conversão de documentos)
-- **Calibre** (para conversão de e-books)
-- **ImageMagick** (para alguns formatos de imagem)
-- **fonttools/Python** (para conversão de fontes)
+- **Node.js** 18 or later
+- **FFmpeg** (for video and audio conversion)
+- **LibreOffice** (for document conversion)
+- **Calibre** (for e-book conversion)
+- **ImageMagick** (for some image formats)
+- **fonttools/Python** (for font conversion)
 
-### Instalação Global
+### Global Installation
 
 ```bash
 npm install -g convert-cli
 ```
 
-### Instalação Local
+### Local Installation
 
 ```bash
 npm install
-npm link  # Para usar 'convert' no terminal
+npm link  # To use 'convert' in your terminal
 ```
 
 ---
 
-## Uso Rápido
+## Quick Start
 
-### Conversão Simples
+### Simple Conversion
 
 ```bash
-# Imagens
+# Images
 convert foto.png foto.webp
 convert imagem.jpg --para avif --qualidade 90
 
-# Vídeos
+# Video
 convert video.mp4 video.webm
 convert video.mkv --para mp4 --resolucao 720p
 
-# Áudios
+# Audio
 convert musica.wav musica.mp3
 convert video.mp4 audio.mp3 --bitrate 320k
 
-# Documentos
+# Documents
 convert documento.docx documento.pdf
 convert planilha.xlsx --para csv
 
 # Archives
 convert arquivo.zip --para tar.gz
 
-# EBooks
+# E-books
 convert livro.epub --para mobi
 
-# Fontes
+# Fonts
 convert fonte.ttf --para woff2
 ```
 
-### Opções Globais
+### Global Options
 
 ```bash
---saida, -s <caminho>       # Define o diretório ou nome de saída
---qualidade, -q <valor>      # Qualidade (1-100 para imagens, bitrate para áudio)
---sobrescrever              # Sobrescreve o arquivo de destino sem perguntar
---silencioso                # Sem output no terminal
---verbose                   # Mostra o comando completo executado
+--saida, -s <caminho>       # Sets the output directory or filename
+--qualidade, -q <valor>     # Quality (1-100 for images, bitrate for audio)
+--sobrescrever              # Overwrites the destination file without asking
+--silencioso                # No terminal output
+--verbose                   # Shows the full command that was executed
 ```
 
-### Opções por Categoria
+### Options by Category
 
-**Imagens:**
+**Images:**
 ```bash
 convert input.png output.webp --qualidade 85 --largura 800 --altura 600 --ajuste cover
 ```
 
-**Vídeos:**
+**Video:**
 ```bash
 convert input.mp4 output.webm --resolucao 1080p --fps 30 --codec libx264 --crf 23
 ```
 
-**Áudios:**
+**Audio:**
 ```bash
 convert input.wav output.mp3 --bitrate 320k --taxa-amostragem 48000 --canais 2
 ```
 
-**Documentos:**
+**Documents:**
 ```bash
 convert input.docx output.pdf --qualidade-pdf
 ```
 
-### Conversão em Lote
+### Batch Conversion
 
 ```bash
 convert --lote "*.png" --para webp --saida ./convertidos/
 convert --lote "*.wav" --para mp3 --qualidade 320k
 ```
 
-### Modo Interativo
+### Interactive Mode
 
 ```bash
 convert
 ```
 
-Abre um wizard em português para selecionar o arquivo, formato de destino e opções.
+Opens a Portuguese-language wizard for selecting the file, target format, and options.
 
-### Listar Formatos
+### Listing Formats
 
 ```bash
-convert --listar                    # Lista todas as categorias
-convert --listar imagem             # Lista formatos de imagem
-convert --formatos input.mp4        # Mostra formatos disponíveis para este arquivo
+convert --listar                    # Lists every category
+convert --listar imagem             # Lists image formats
+convert --formatos input.mp4        # Shows the formats available for this file
 ```
 
 ---
 
-## Formatos Suportados
+## Supported Formats
 
-### Imagens
+### Images
 
-| Formato | Extensões | Leitura | Escrita |
-|---------|-----------|---------|---------|
+| Format | Extensions | Read | Write |
+|--------|------------|------|-------|
 | JPEG | jpg, jpeg | ✓ | ✓ |
 | PNG | png | ✓ | ✓ |
 | WebP | webp | ✓ | ✓ |
@@ -160,12 +162,12 @@ convert --formatos input.mp4        # Mostra formatos disponíveis para este arq
 | PSD | psd | ✓ | - |
 | HEIC | heic, heif | ✓ | - |
 
-**Motor:** Sharp + ImageMagick
+**Engine:** Sharp + ImageMagick
 
-### Vídeos
+### Video
 
-| Formato | Extensões |
-|---------|-----------|
+| Format | Extensions |
+|--------|------------|
 | MP4 | mp4, m4v |
 | MKV | mkv |
 | AVI | avi |
@@ -177,12 +179,12 @@ convert --formatos input.mp4        # Mostra formatos disponíveis para este arq
 | OGV | ogv |
 | 3GP | 3gp |
 
-**Motor:** FFmpeg
+**Engine:** FFmpeg
 
-### Áudios
+### Audio
 
-| Formato | Extensões |
-|---------|-----------|
+| Format | Extensions |
+|--------|------------|
 | MP3 | mp3 |
 | WAV | wav |
 | AAC | aac, m4a |
@@ -192,12 +194,12 @@ convert --formatos input.mp4        # Mostra formatos disponíveis para este arq
 | AMR | amr |
 | AIFF | aiff, aif |
 
-**Motor:** FFmpeg
+**Engine:** FFmpeg
 
-### Documentos
+### Documents
 
-| Formato | Extensões |
-|---------|-----------|
+| Format | Extensions |
+|--------|------------|
 | PDF | pdf |
 | DOCX | docx, doc |
 | ODT | odt |
@@ -210,12 +212,12 @@ convert --formatos input.mp4        # Mostra formatos disponíveis para este arq
 | PPTX | pptx, ppt |
 | ODP | odp |
 
-**Motor:** LibreOffice + pdf-lib + mammoth
+**Engine:** LibreOffice + pdf-lib + mammoth
 
 ### Archives
 
-| Formato | Extensões |
-|---------|-----------|
+| Format | Extensions |
+|--------|------------|
 | ZIP | zip |
 | TAR | tar |
 | TAR.GZ | tgz, tar.gz |
@@ -225,12 +227,12 @@ convert --formatos input.mp4        # Mostra formatos disponíveis para este arq
 | JAR | jar |
 | CPIO | cpio |
 
-**Motor:** Archiver + decompress + node-7z
+**Engine:** Archiver + decompress + node-7z
 
 ### E-Books
 
-| Formato | Extensões |
-|---------|-----------|
+| Format | Extensions |
+|--------|------------|
 | EPUB | epub |
 | MOBI | mobi |
 | AZW3 | azw3 |
@@ -240,12 +242,12 @@ convert --formatos input.mp4        # Mostra formatos disponíveis para este arq
 | PDB | pdb |
 | TCR | tcr |
 
-**Motor:** Calibre
+**Engine:** Calibre
 
-### Fontes
+### Fonts
 
-| Formato | Extensões |
-|---------|-----------|
+| Format | Extensions |
+|--------|------------|
 | TTF | ttf |
 | OTF | otf |
 | WOFF | woff |
@@ -253,11 +255,11 @@ convert --formatos input.mp4        # Mostra formatos disponíveis para este arq
 | PFA | pfa |
 | PFB | pfb |
 
-**Motor:** fonttools (Python)
+**Engine:** fonttools (Python)
 
 ---
 
-## Dependências Externas
+## External Dependencies
 
 ### macOS
 
@@ -302,7 +304,7 @@ pip3 install fonttools brotli
 ### Windows
 
 ```bash
-# Usando winget
+# Using winget
 winget install ffmpeg
 winget install LibreOffice.LibreOffice
 winget install Calibre.Calibre
@@ -315,66 +317,66 @@ pip install fonttools brotli
 
 ---
 
-## Como Funciona
+## How It Works
 
-### Detecção Automática
+### Automatic Detection
 
-O CLI detecta automaticamente o tipo do arquivo pelo:
-1. **Mime type** - usando a biblioteca `file-type`
-2. **Extensão** - como fallback
+The CLI detects a file's type automatically from:
+1. **Mime type** — using the `file-type` library
+2. **Extension** — as a fallback
 
-### Validação de Conversão
+### Conversion Validation
 
-Antes de processar, o CLI valida se a conversão é suportada:
-- Verifica se o formato de entrada existe
-- Verifica se o formato de saída é válido para a categoria
-- Mostra mensagem de erro em português se não for suportado
+Before processing, the CLI validates that the conversion is supported:
+- Checks that the input format exists
+- Checks that the output format is valid for the category
+- Shows an error message (in Portuguese) if it is not supported
 
-### Motores de Conversão
+### Conversion Engines
 
-| Categoria | Motor | Descrição |
-|-----------|-------|------------|
-| Imagem | Sharp + ImageMagick | Conversão de alta qualidade com redimensionamento |
-| Vídeo | FFmpeg | Conversão com codec, resolução e qualidade ajustáveis |
-| Áudio | FFmpeg | Extração de áudio, bitrate, sample rate |
-| Documento | LibreOffice | Conversão completa de documentos office |
-| Archive | Archiver | Criação e extração de arquivos compactados |
-| E-Book | Calibre | Conversão profissional de e-books |
-| Fonte | fonttools | Conversão de formatos de fonte |
+| Category | Engine | Description |
+|----------|--------|-------------|
+| Image | Sharp + ImageMagick | High-quality conversion with resizing |
+| Video | FFmpeg | Conversion with adjustable codec, resolution, and quality |
+| Audio | FFmpeg | Audio extraction, bitrate, sample rate |
+| Document | LibreOffice | Full office document conversion |
+| Archive | Archiver | Creating and extracting compressed files |
+| E-Book | Calibre | Professional e-book conversion |
+| Font | fonttools | Font format conversion |
 
-### Modo Interativo
+### Interactive Mode
 
-O modo interativo oferece um wizard em português:
-1. Selecione o arquivo de entrada
-2. Escolha o formato de destino (lista filtrada)
-3. Defina a qualidade
-4. Escolha o local de saída
-5. Confirme a conversão
-
----
-
-## Contribuindo
-
-1. Fork o projeto
-2. Crie uma branch (`git checkout -b feature/nova-funcionalidade`)
-3. Commit suas mudanças (`git commit -am 'Adiciona nova funcionalidade'`)
-4. Push para a branch (`git push origin feature/nova-funcionalidade`)
-5. Crie um Pull Request
+Interactive mode offers a Portuguese-language wizard:
+1. Select the input file
+2. Choose the target format (filtered list)
+3. Set the quality
+4. Choose the output location
+5. Confirm the conversion
 
 ---
 
-## Licença
+## Contributing
 
-MIT License - veja o arquivo [LICENSE](LICENSE) para detalhes.
+1. Fork the project
+2. Create a branch (`git checkout -b feature/new-feature`)
+3. Commit your changes (`git commit -am 'Add new feature'`)
+4. Push to the branch (`git push origin feature/new-feature`)
+5. Open a Pull Request
 
 ---
 
-## Agradecimentos
+## License
 
-- [Sharp](https://sharp.pixelplumbing.com/) - Processamento de imagens de alta performance
-- [FFmpeg](https://ffmpeg.org/) - Ferramenta de conversão de mídia
-- [LibreOffice](https://www.libreoffice.org/) - Suite de escritório de código aberto
-- [Calibre](https://calibre-ebook.com/) - Gerenciador de e-books
+MIT License — see the [LICENSE](LICENSE) file for details.
+
+---
+
+## Acknowledgements
+
+- [Sharp](https://sharp.pixelplumbing.com/) - High-performance image processing
+- [FFmpeg](https://ffmpeg.org/) - Media conversion tool
+- [LibreOffice](https://www.libreoffice.org/) - Open-source office suite
+- [Calibre](https://calibre-ebook.com/) - E-book manager
 - [Commander.js](https://github.com/tj/commander.js/) - CLI framework
 - [Chalk](https://github.com/chalk/chalk/) - Terminal string styling
-- [Ora](https://github.com/sindresorhus/ora/) - Spinners para terminal
+- [Ora](https://github.com/sindresorhus/ora/) - Terminal spinners
